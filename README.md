@@ -1,47 +1,62 @@
-# Vivliostyleで技術同人誌を始めよう
+# ワンストップ品質保証
 
-この本は、Vivliostyleを使って、技術同人誌を書くのに、本当に最低限必要なノウハウだけをまとめた本です。
+ソフトウエアの品質保証を中心に、トレーサビリティ、テスト、デバッグなどの概念や実践を幅広く解説する本です。著者・寄稿者の体験談や失敗談も交え、品質保証をさまざまな視点から考えます。
 
-怠惰は美徳です。技術者たるもの怠惰を極めましょう。本を書くにしても原稿だけに集中してそれ以外は怠惰にやっていきたいものですね。この本は、そんな怠惰なあなたのためにあります。
+このリポジトリでは、本の原稿を執筆・編集し、VivliostyleでPDFを作成します。
 
-## 前提
+## 執筆環境
 
-* [Node.js](https://nodejs.org/en/)
+* Node.js 20 以上
+* npm
 
-## install
+リポジトリを取得して、依存パッケージをインストールします。
 
 ```sh
-npm i
+git clone https://github.com/onestop-techbook/hinsho-QA.git
+cd hinsho-QA
+npm ci
 ```
 
-## 本を作成
+## 原稿の編集
 
-本を作成するコマンドは `npm run build` と `npm run build:print` です。
+本文の原稿と画像は `src/` に置きます。通常の章はMarkdown（Vivliostyle Flavored Markdown）で執筆し、レイアウトが必要な扉などにはHTMLも使用できます。
 
-```sh:オンラインで使う前提のカラーPDFを作成するコマンド
-npm run build
-```
+ファイル名は、内容や用途がわかるものにします。既存の原稿では、章に `chap-`、部に `part-` を付け、前書き・後書き・著者紹介などには `01-preface.md`、`90-postscript.md` のような番号付きの名前を使っています。
 
-```sh:印刷対応の、なるべく白黒に寄せたPDFを作成するコマンド
-npm run build:print
-```
+新しい原稿を追加するときは、`vivliostyle.config.js` の `entry` にファイル名を加え、本の掲載順に並べてください。ここに登録されていない原稿はPDFに含まれません。目次は登録された原稿から生成されます。
 
-## プレビュー
+画像を追加した場合は、原稿からの相対パスで参照してください。原稿や画像など `src/` 以下のファイルは本の内容そのものです。内容の利用・転載は、著作権者に確認してください。
+
+## プレビューとPDF作成
+
+編集内容をブラウザーで確認するには、次を実行します。
 
 ```sh
 npm run preview
 ```
 
+カラーのPDFを作成するには、次を実行します。生成物は `screen.pdf` です。
+
+```sh
+npm run build
+```
+
+印刷向けのPDFを作成するには、次を実行します。生成物は `print.pdf` です。
+
+```sh
+npm run build:print
+```
+
+印刷所へ入稿する前には、生成PDFを目視で確認し、利用する印刷所の入稿仕様も確認してください。ビルドが成功しても、すべての印刷所の要件を満たすとは限りません。
+
+原稿を追加・変更したら、PDFをビルドしてレイアウトや目次、ページ番号などを確認してから変更を共有してください。`.vivliostyle/` はビルド時に生成される作業用ファイルです。
+
 ## ライセンス
 
-* `src/*` は原稿ファイルと画像ファイルなのでオープンソースとしてのライセンスは付与しません。
-* サンプルコードは普通に使っていただいてかまいません
-* それ以外のファイルはMIT Licenseのもと使っていただいてかまいません。設定ファイルには筆者の名前や、この本のタイトルなどが書かれいているためご自身の物に書き換えることは忘れないでください。
-
-### 使用しているフォントのライセンス
-
-License: SIL Open Font License, Version 1.1.
-
-* https://github.com/microsoft/cascadia-code
-* https://github.com/IBM/plex
-* https://github.com/trueroad/HaranoAjiFonts
+* `src/` 以下の原稿と画像は本の内容であり、オープンソースライセンスの対象ではありません。
+* サンプルコードは自由に利用できます。
+* それ以外のファイルはMIT Licenseのもとで公開しています。
+* 使用フォントのライセンスは、各フォントの配布元を確認してください。主な配布元は次のとおりです。
+  * [Cascadia Code](https://github.com/microsoft/cascadia-code)
+  * [IBM Plex](https://github.com/IBM/plex)
+  * [原ノ味フォント](https://github.com/trueroad/HaranoAjiFonts)
